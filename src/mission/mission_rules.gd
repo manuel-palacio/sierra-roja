@@ -34,6 +34,9 @@ var clock_running := true
 ## How it is going: time, kills, alarms and quick loads (see MissionScore).
 var score := MissionScore.new()
 
+## The tracks in the snow, on a mission that has snow; else null.
+var footprints: Footprints
+
 var _alarm_on := false
 var _mission: Mission
 var _specialists: Array[Specialist] = []
@@ -72,6 +75,11 @@ func setup(mission: Mission, specialists: Array[Specialist]) -> void:
 	for charge in get_tree().get_nodes_in_group(PlantedCharge.GROUP):
 		_hook(charge)
 	get_tree().node_added.connect(_on_node_added)
+	if mission.season == &"snow":
+		footprints = Footprints.new()
+		add_child(footprints)
+		footprints.setup(specialists, Footprints.LASTS_IN_SNOWFALL if mission.snowfall else Footprints.LASTS)
+		mission.state_loaded.connect(footprints.clear)
 
 
 ## The mission these rules judge.

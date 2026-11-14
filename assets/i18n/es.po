@@ -600,3 +600,12 @@ msgstr "Seis misiones en hechos reales. Los lugares y las fechas son de la histo
 
 msgid "Mouse and keyboard, or fingers on a phone held sideways  ·  Credits and licences: /credits.txt"
 msgstr "Ratón y teclado, o los dedos en un teléfono en horizontal  ·  Créditos y licencias: /credits.txt"
+
+msgid "Night: the guards see less far, but as far as ever where a lamp lights you. Keep out of the searchlights."
+msgstr "Noche: los guardias ven menos lejos, pero tanto como siempre donde te alumbra un farol. No te pongas bajo los reflectores."
+
+msgid "Snow: walking and running leave tracks for a while, and a guard who comes across them follows. Crawling leaves none."
+msgstr "Nieve: andar y correr dejan huellas durante un rato, y el guardia que las encuentra las sigue. A rastras no se dejan."
+
+msgid "In your white smocks, crawling in the snow, you are seen only from very close."
+msgstr "Con vuestros blusones blancos, a rastras por la nieve, solo os ven desde muy cerca."

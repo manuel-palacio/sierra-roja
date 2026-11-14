@@ -43,7 +43,8 @@ const SPAN_DEPTH := 1.5
 	"Lose either one and the mission fails.",
 ])
 
-## How the land and what stands on it are drawn: &"summer" or &"snow". The rules never read it.
+## How the land and what stands on it are drawn: &"summer" or &"snow". In snow, walking leaves
+## tracks that guards follow (see Footprints), and white smocks hide a crawler (see smocks).
 @export var season := &"summer"
 
 ## The daylight when it is not night: &"dawn" (as the scene is lit), &"overcast" or &"dusk".
@@ -55,14 +56,24 @@ const SPAN_DEPTH := 1.5
 ## See Dress.
 @export var dress := &""
 
-## A night mission: dark, lamp-lit, and with a searchlight sweeping from every watchtower.
+## A night mission: dark, lamp-lit, and with a searchlight sweeping from every watchtower. Guards
+## see less far, except someone in lamp light (see lit_at and Guard.current_far_range).
 @export var night := false
+
+## How near a lamp, on the ground plane, someone is lit by it: at night a guard sees them there as
+## far as by day.
+const LAMP_LIT := 6.0
+const NIGHT_LINE := "Night: the guards see less far, but as far as ever where a lamp lights you. Keep out of the searchlights."
+const SNOW_LINE := "Snow: walking and running leave tracks for a while, and a guard who comes across them follows. Crawling leaves none."
+const SMOCK_LINE := "In your white smocks, crawling in the snow, you are seen only from very close."
 
 ## Ground-plane extent (x, z in metres) the camera may show.
 @export var bounds_rect := Rect2(-40.0, -30.0, 80.0, 60.0)
 
 ## Set by MissionRules.setup.
 var rules: MissionRules
+var _lamps: Array[Node] = []
+var _lamps_found := false
 ## Navmesh bakes so far, so a test can see that a stale one did not run.
 var nav_bakes := 0
 
@@ -162,6 +173,35 @@ func objectives() -> Array[Objective]:
 			if child is Objective:
 				out.append(child)
 	return out
+
+
+## The pair wear white smocks over snow: the Russian missions.
+func smocks() -> bool:
+	return season == &"snow" and dress == &"russia"
+
+
+## Whether a place is in the light of one of the mission's lamps.
+func lit_at(at: Vector3) -> bool:
+	if not _lamps_found:
+		_lamps_found = true
+		_lamps = find_children("Lamp*", "OmniLight3D", true, false)
+	for lamp in _lamps:
+		var pos := (lamp as Node3D).global_position
+		if Vector2(pos.x - at.x, pos.z - at.z).length() <= LAMP_LIT:
+			return true
+	return false
+
+
+## What the night and the snow change in this mission's rules, for the briefing.
+func condition_lines() -> PackedStringArray:
+	var lines := PackedStringArray()
+	if night:
+		lines.append(NIGHT_LINE)
+	if season == &"snow":
+		lines.append(SNOW_LINE)
+	if smocks():
+		lines.append(SMOCK_LINE)
+	return lines
 
 
 func extraction() -> Area3D:

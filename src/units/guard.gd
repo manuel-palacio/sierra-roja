@@ -23,7 +23,17 @@ var brain: GuardBrain
 ## Vision checks so far; shows the checks run on a timer rather than every frame.
 var vision_checks := 0
 
+## A print within this of a guard on his beat is come across; from the print he has reached he
+## sees the next, fresher one this far off.
+const TRAIL_CROSS := 1.8
+const TRAIL_FOLLOW := 4.5
+
 var _route := PackedVector3Array()
+## The mission he stands in, for its night and its snow; null in none.
+var _mission: Mission
+## The freshest print followed so far, and whether he is on a trail now.
+var _trail_serial := -1
+var _on_trail := false
 var _waypoint := 0
 var _vision_timer := 0.0
 var _fire_timer := 0.0
@@ -45,6 +55,10 @@ func _ready() -> void:
 	if vision == null:
 		vision = Vision.defaults()
 	brain = GuardBrain.new(tuning)
+	var above := get_parent()
+	while above != null and not above is Mission:
+		above = above.get_parent()
+	_mission = above as Mission
 	brain.state_changed.connect(_on_state_changed)
 	arrived.connect(_on_arrived)
 	died.connect(_on_died)
@@ -65,9 +79,19 @@ func _physics_process(delta: float) -> void:
 	advance(delta)
 
 
-## Far range for this guard's vision: longer once it has been through an alarm.
+## Far range for this guard's vision: longer once it has been through an alarm, shorter at night.
 func current_far_range() -> float:
+	return day_far_range() * (vision.night_far_factor if _mission != null and _mission.night else 1.0)
+
+
+## The far range by day, which is also how far someone in lamp light is seen at night.
+func day_far_range() -> float:
 	return vision.alarm_far_range if brain.alerted else vision.far_range
+
+
+## How far off someone crawling is seen: the near range, less where the pair wear white on snow.
+func crawl_seen_range() -> float:
+	return vision.near_range * (vision.smock_crawl_factor if _mission != null and _mission.smocks() else 1.0)
 
 
 func set_route(points: PackedVector3Array) -> void:
@@ -158,6 +182,7 @@ func _check_vision(elapsed: float) -> void:
 	elif body != null:
 		pos = body.global_position
 	brain.tick(elapsed, zone, pos, body != null)
+	_follow_trail()
 	match brain.state:
 		GuardBrain.State.SUSPICIOUS:
 			if spec != null:
@@ -174,11 +199,15 @@ func _strongest_target() -> Dictionary:
 		var spec := node as Unit
 		if spec == null or not spec.alive or (spec is Specialist and (spec as Specialist).hidden):
 			continue
-		var zone := Perception.sees(self, spec, vision.target_height(spec.stance),
-				current_far_range(), vision)
+		var far := current_far_range()
+		if _mission != null and _mission.night and _mission.lit_at(spec.global_position):
+			far = day_far_range()
+		var zone := Perception.sees(self, spec, vision.target_height(spec.stance), far, vision)
+		var dist := _flat_distance(spec.global_position)
+		if spec.stance == Unit.Stance.CRAWLING and dist > crawl_seen_range():
+			zone = Vision.Zone.NONE
 		if zone == Vision.Zone.NONE:
 			continue
-		var dist := _flat_distance(spec.global_position)
 		if zone > best_zone or (zone == best_zone and dist < best_dist):
 			best_zone = zone
 			best = spec
@@ -336,6 +365,31 @@ func _on_noise(pos: Vector3, radius: float) -> void:
 func _on_peer_alarm(pos: Vector3) -> void:
 	if alive:
 		brain.on_alarm(pos)
+
+
+## Tracks in the snow: on his beat he takes up a trail he comes across, and at each print reached
+## goes on to the next fresher one in sight, to where they end. Then he waits there, as for a noise.
+func _follow_trail() -> void:
+	if brain.state == GuardBrain.State.PATROL:
+		_on_trail = false
+	var reach := 0.0
+	if brain.state == GuardBrain.State.PATROL:
+		reach = TRAIL_CROSS
+	elif brain.state == GuardBrain.State.INVESTIGATE and _on_trail and brain.has_arrived():
+		reach = TRAIL_FOLLOW
+	if reach == 0.0:
+		return
+	var prints := get_tree().get_first_node_in_group(Footprints.GROUP) as Footprints
+	if prints == null:
+		return
+	var found := prints.freshest_near(global_position, reach, _trail_serial)
+	if found.is_empty():
+		return
+	_trail_serial = found["serial"]
+	_on_trail = true
+	brain.hear(found["pos"])
+	if brain.state == GuardBrain.State.INVESTIGATE:
+		_apply_state()
 
 
 func _face(pos: Vector3) -> void:

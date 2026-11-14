@@ -87,7 +87,7 @@ func rebuild() -> void:
 	var vision := guard.vision
 	near_polygon = Perception.polygon(guard, vision.near_range, RAYS, vision)
 	far_polygon = Perception.polygon(guard, guard.current_far_range(), RAYS, vision)
-	var crawling := Perception.ground_samples(guard, vision.near_range, RAYS, STEP,
+	var crawling := Perception.ground_samples(guard, guard.crawl_seen_range(), RAYS, STEP,
 			vision.target_height_crawling, _ground_under, vision)
 	var standing := Perception.ground_samples(guard, guard.current_far_range(), RAYS, STEP,
 			vision.target_height_standing, _ground_under, vision)

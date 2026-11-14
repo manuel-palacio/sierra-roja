@@ -189,7 +189,7 @@ func set_mission(mission: Mission, index: int) -> void:
 	_subtitle.text = mission.title
 	note_label.text = History.before(Missions.id_at(index))
 	note_label.visible = note_label.text != ""
-	_show_objectives(mission.briefing_lines)
+	_show_objectives(mission.briefing_lines + mission.condition_lines())
 	_word_missions()
 	for i in mission_buttons.size():
 		mission_buttons[i].disabled = i == index or not Campaign.is_open(i)
@@ -216,7 +216,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED and start_button != null:
 		_word_missions()
 		if _mission != null:
-			_show_objectives(_mission.briefing_lines)
+			_show_objectives(_mission.briefing_lines + _mission.condition_lines())
 
 
 func _show_objectives(lines: Array) -> void:

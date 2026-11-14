@@ -100,8 +100,16 @@ still. Whoever holds something cannot carry a body.
 
 A mission's map tables also say how it looks: `SEASON` ("summer" or "snow": the land, trees, roofs and a
 frozen river drawn for winter), `LIGHT` ("dawn", "overcast", "dusk", or "predawn" with `NIGHT`), `SNOWFALL`,
-and `DRESS` (which uniforms its units wear: "spain_winter" or "russia"). None of these changes the rules:
-snow and white smocks hide nobody.
+and `DRESS` (which uniforms its units wear: "spain_winter" or "russia"). Night and snow change the rules, and the briefing of a mission that has them says how:
+
+- **Night**: a guard sees 0.7 of his far range, but as far as by day anyone within 6 m of a lamp; the
+  vision cones shown are the night's. Searchlights are as before.
+- **Snow**: whoever walks or runs leaves a print every 1.2 m, lasting 25 s (14 s while snow falls). A guard
+  on his beat who comes within 1.8 m of one follows the prints to the freshest, waits there, and goes back.
+  Crawling leaves none. Tracks are not kept in a save.
+- **White smocks** (the Russian missions): someone crawling is seen at 0.6 of the near range.
+
+`LIGHT`, `SNOWFALL` and `DRESS` otherwise change only the look.
 
 Each mission's map is authored as tables of numbers in its own file (`tools/make_bridge_map.py`,
 `tools/make_powder_map.py` (Teruel), `tools/make_carchuna_map.py`, `tools/make_ebro_map.py`,

@@ -112,6 +112,10 @@ func _ready() -> void:
 	add_child(SoundEffects.new())
 	add_child(ShotDisplay.new())
 	add_child(StoneDisplay.new())
+	if rules.footprints != null:
+		var tracks := FootprintDisplay.new()
+		add_child(tracks)
+		tracks.setup(rules.footprints, mission.ground_height)
 	charge_display = ChargeDisplay.new()
 	add_child(charge_display)
 	if mission.snowfall or force_snowfall:
