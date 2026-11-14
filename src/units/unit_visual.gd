@@ -9,19 +9,21 @@ const IDLE := &"Idle"
 const WALK := &"Walk"
 const RUN := &"Sprint"
 const DIE := &"Death01"
-## Lying flat and moving on the belly. The library's swimming clip is a body stretched out face
-## down with the arms working, which on the ground is a crawl; held still, it is lying in wait.
-const CRAWL := &"Swim_Fwd"
+## Lying flat and moving on the belly: pulling forward on alternate elbows, the opposite knee
+## drawn up. The library has no crawl, so this clip is made for the game (tools/blender/crawl.py);
+## held still, it is lying in wait.
+const CRAWL := &"Crawl_Fwd"
 ## One arm out with the weapon: the library's free clips have a pistol's aim but not a rifle's.
 const SHOOT := &"Pistol_Shoot"
 const STAB := &"Sword_Attack"
 ## How long a shot or a stab is shown before the weapon is put away.
 const ACTION_SECONDS := 0.7
 const LOOPING: Array[StringName] = [IDLE, WALK, RUN, CRAWL]
-## The swimming clip holds the body this far above the model's origin; a crawling model is
-## lowered by it (times the model's own scale) so the body lies on the ground.
+## The crawl holds the body this far above the model's origin, as the library's swimming clip
+## it was made from does; a crawling model is lowered by it (times the model's own scale) so the
+## body lies on the ground.
 const CRAWL_DROP := 0.74
-const CRAWL_ANIMATION_SPEED := 0.7
+const CRAWL_ANIMATION_SPEED := 1.0
 const BLEND := 0.2
 ## Metres per second from which a unit counts as moving.
 const MOVING := 0.1
