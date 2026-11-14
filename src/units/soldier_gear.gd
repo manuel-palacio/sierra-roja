@@ -112,6 +112,17 @@ const KITS := {
 		{ "held": 0.24, "thick": 0.05, "grip": 0.05, "color": GUNMETAL, "when": &"pistol" },
 		{ "bone": "DEF-spine.002", "shape": "box", "size": Vector3(0.05, 0.56, 0.02), "at": Vector3(0.0, 1.27, 0.125), "turn": Vector3(0, 0, -38), "color": Color(0.30, 0.20, 0.12) },
 	],
+	# The partisan: a fur cap with a red star, a knife, the wire cutters on the belt and a bag.
+	&"partisan": [
+		{ "bone": "DEF-head", "shape": "sphere", "size": Vector3(0.35, 0.21, 0.37), "at": Vector3(0, 1.785, 0.0), "color": Color(0.30, 0.26, 0.22) },
+		{ "bone": "DEF-head", "shape": "box", "size": Vector3(0.05, 0.15, 0.15), "at": Vector3(0.168, 1.70, -0.01), "color": Color(0.30, 0.26, 0.22) },
+		{ "bone": "DEF-head", "shape": "box", "size": Vector3(0.05, 0.15, 0.15), "at": Vector3(-0.168, 1.70, -0.01), "color": Color(0.30, 0.26, 0.22) },
+		{ "bone": "DEF-head", "shape": "box", "size": Vector3(0.05, 0.05, 0.02), "at": Vector3(0, 1.80, 0.185), "color": Color(0.75, 0.12, 0.10) },
+		{ "bone": "DEF-hips", "shape": "box", "size": Vector3(0.06, 0.24, 0.10), "at": Vector3(0.20, 0.93, 0.06), "color": GUNMETAL },
+		{ "bone": "DEF-hips", "shape": "box", "size": Vector3(0.12, 0.26, 0.30), "at": Vector3(-0.21, 0.93, 0.0), "color": CANVAS },
+		{ "held": 0.30, "thick": 0.03, "grip": 0.08, "color": BLADE, "when": &"knife" },
+		{ "bone": "DEF-spine.002", "shape": "box", "size": Vector3(0.05, 0.56, 0.02), "at": Vector3(0.0, 1.27, 0.125), "turn": Vector3(0, 0, 38), "color": Color(0.36, 0.30, 0.22) },
+	],
 	# Nothing but what he was taken in.
 	&"prisoner": [],
 	&"marksman": [

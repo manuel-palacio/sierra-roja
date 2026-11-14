@@ -3,7 +3,7 @@ extends Node
 ## Turns mouse, keyboard and fingers into orders for the selected specialist, and drives the camera zoom
 ## and the pause. Rules live in Unit and Ability; this only decides which order a click or key is.
 ##
-## Hotkeys: 1/2 select (again: centre the camera on them), 3 select both, C stance, Q knife, E main ability (charge, else rifle), R pistol,
+## Hotkeys: 1/2/3 select (again: centre the camera on them), 4 select all (3 too, with two of them), C stance, Q knife, E main ability (charge, else rifle), R pistol,
 ## F pick up / drop, T stone, Space pause, Escape or right click disarm, O quick save, L quick load,
 ## Z / X turn the camera a quarter turn, M shows the whole ground and back.
 ## Fingers: a tap is a left click, a drag scrolls the view, two fingers zoom and turn it.
@@ -46,6 +46,7 @@ enum Mode {
 	GUARD,  ## Arms; the next click must hit a guard.
 	SPOT,   ## Acts at the user's feet if usable, else arms and takes a ground click.
 	CARRY,  ## Acts on key press: drops the carried body or lifts the nearest one in range.
+	USE,    ## Acts on key press as F does, on what is next to them.
 }
 
 ## Ability id -> how its key behaves.
@@ -56,17 +57,19 @@ const MODES := {
 	&"charge": Mode.SPOT,
 	&"carry": Mode.CARRY,
 	&"stone": Mode.SPOT,
+	&"wirecutter": Mode.USE,
 }
 ## Key -> ability ids, first one the selected specialist has wins.
 const ABILITY_KEYS := {
 	KEY_Q: [&"knife"],
-	KEY_E: [&"charge", &"rifle"],
+	KEY_E: [&"charge", &"rifle", &"wirecutter"],
 	KEY_R: [&"pistol"],
 	KEY_F: [&"carry"],
 	KEY_T: [&"stone"],
 }
-const SELECT_KEYS := { KEY_1: 0, KEY_2: 1 }
-const SELECT_BOTH_KEY := KEY_3
+const SELECT_KEYS := { KEY_1: 0, KEY_2: 1, KEY_3: 2 }
+## Selects everyone. With only two of them, 3 does it as well.
+const SELECT_BOTH_KEY := KEY_4
 ## How far apart two specialists ordered to the same spot end up.
 const SIDE_BY_SIDE := 1.4
 ## Key -> quarter turns of the camera.
@@ -268,6 +271,8 @@ func _on_key(event: InputEventKey) -> void:
 	if event.ctrl_pressed or event.meta_pressed or event.alt_pressed:
 		return
 	var key := event.keycode
+	if key == KEY_3 and _specialists.size() < 3:
+		key = SELECT_BOTH_KEY
 	if key == KEY_SPACE:
 		set_paused(not is_paused())
 	elif key == KEY_ESCAPE:
@@ -463,6 +468,9 @@ func _press_ability(ids: Array) -> void:
 				_set_armed(&"")
 			else:
 				_set_armed(&"" if armed_ability == id else id)
+		Mode.USE:
+			if not _use_what_is_near():
+				_refuse("no wire to cut here")
 		Mode.CARRY:
 			# The HUD's button does all that the F key does.
 			if not (_use_what_is_near() or _put_down()):

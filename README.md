@@ -12,7 +12,10 @@ real events, in the order of their dates:
 6. **Krasny Bor, 9 February 1943.** Cut the telephone lines and blow up the artillery store, the night
    before the battle.
 
-Both of them have to get out each time. The events, places and dates are real; the pair and their part in
+In the two Russian missions a third goes with them, the Partisan, who carries no gun but a knife, stones
+and the wire cutters: barbed wire stops everyone (though it is seen and shot through) until he cuts it at
+its marked span (`F` or `E` there, and four seconds standing still), which opens a shorter way. Everyone has
+to get out each time. The events, places and dates are real; the pair and their part in
 each are invented, and the game says so. Low-poly 3D, isometric camera, Godot 4.7 (Compatibility
 renderer, single-threaded web export). "Sierra Roja" is a working title.
 
@@ -30,11 +33,12 @@ renderer, single-threaded web export). "Sierra Roja" is a working title.
 | Input | Action |
 |---|---|
 | Left click on ground | Move the selected specialist (double-click to run) |
-| Left click on a specialist | Select them (or press `1` / `2`; press the same key again to bring the camera to them) |
+| Left click on a specialist | Select them (or press `1` / `2`, and `3` where there is a third; press the same key again to bring the camera to them) |
 | Left click on a guard | Show that guard's vision cones (red: seen even crawling; yellow: seen standing), and a panel with his portrait, whether he is a sentry or a patrol, and his state |
-| `3` | Select both: move and stance orders go to both |
+| `4` | Select all: move and stance orders go to all of them (`3` does it too when there are only two) |
 | `Q` Knife, `R` Pistol, `E` Rifle (Marksman) | Arm the ability, then click a guard; `Esc` or right click disarms |
 | `E` Charge (Dynamiter) | Plants a charge at your feet on the key press (10 s fuse) |
+| `E` Wire cutter (Partisan) | Cuts the wire he stands beside, at its marked span |
 | `T` Stone | Arm it, then click a spot within 12 m in clear view: the stone lands there and the guards in earshot (9 m) walk over to look, wait, and go back. No alarm comes of it. A few seconds pass before the next; a guard brought out twice in a short while waits longer the second time |
 | `F` Use / Carry | Uses or takes what is next to you (a cell door, the orders, a telephone pole to cut), or puts down what you hold; otherwise the Dynamiter lifts the nearest body in reach, or drops the one carried |
 | `C` | Crawl / stand |
@@ -54,7 +58,7 @@ On a phone or a tablet the game is played with fingers, and the briefing says so
 | Drag | Scroll the view |
 | Two fingers | Pinch to zoom, twist to turn the camera a quarter turn |
 | The pictures, bottom right | The abilities: tap one, then its target; tap it again to put it away |
-| The buttons, top right | Both, Crawl, Use (what `F` does), Map, Save, Load, Pause |
+| The buttons, top right | All, Crawl, Use (what `F` does), Map, Save, Load, Pause |
 
 The HUD and the briefing are drawn larger there, and a phone held upright is asked to turn. The touch
 buttons also appear on any screen from the first touch on; `?touch=1` in the address shows them from the start.
@@ -98,6 +102,9 @@ body and one person, and nobody gets in while a guard is suspicious or alarmed.
 puts it down again, and at a marked pole starts cutting the line, which takes four seconds of standing
 still. Whoever holds something cannot carry a body.
 
+A third entry in a mission's `SPECIALIST_SPAWNS` brings the Partisan, and `FENCES` puts up barbed wire: from
+one point to another, with where along it the span is that can be cut.
+
 A mission's map tables also say how it looks: `SEASON` ("summer" or "snow": the land, trees, roofs and a
 frozen river drawn for winter), `LIGHT` ("dawn", "overcast", "dusk", or "predawn" with `NIGHT`), `SNOWFALL`,
 and `DRESS` (which uniforms its units wear: "spain_winter" or "russia"). Night and snow change the rules, and the briefing of a mission that has them says how:
@@ -120,7 +127,8 @@ whole plaster houses that are not gone into are models made in Blender: `tools/b
 builds one of a given size, with its shade baked in, and `tools/make_buildings.py` makes one for every size
 the missions use (`assets/buildings/`); `tools/model_preview.gd` renders one beside the same house made of
 plain shapes. A house with no model, and every house that is gone into, is built in code (`src/terrain/building.gd`).
-The soldier model and its uniforms come from `tools/make_soldier.py`; helmets, caps, rifles and bags
+The soldier model and its uniforms come from `tools/make_soldier.py`; its crawl is a clip made in Blender by
+`tools/blender/crawl.py` and put into the model by `tools/add_clip.py` (run both again after `make_soldier.py`); helmets, caps, rifles and bags
 are in `src/units/soldier_gear.gd`, and `tools/unit_preview.gd` renders the units close up.
 
 ## Run it locally

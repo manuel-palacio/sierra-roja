@@ -6,7 +6,7 @@ extends RefCounted
 ## and up to the command post from the south-east, in at the door, the orders off the table, and
 ## out the same way. A figure lying down is seen only within six metres, and the route keeps
 ## farther than that from every beat. Back on the west bank the wood is theirs and they walk.
-## The Marksman goes straight to the dug-out.
+## The Marksman and the Partisan go straight to the dug-out.
 
 ## Game seconds.
 const CAP := 420.0
@@ -21,6 +21,8 @@ const TABLE := Vector3(28.0, 0, -7.3)
 const WOOD := Vector3(-12, 0, 33)
 const WAY_HOME: Array[Vector3] = [Vector3(-30, 0, 22), Vector3(-44, 0, 0), Vector3(-43.2, 0, -29)]
 const MARKSMAN_HOME: Array[Vector3] = [Vector3(-46, 0, 0), Vector3(-45.2, 0, -30.5)]
+## The Partisan goes with the Marksman, a little behind and to one side.
+const PARTISAN_HOME: Array[Vector3] = [Vector3(-48, 0, 4), Vector3(-43.0, 0, -31.2)]
 ## Upright straight over the ice in front of the machine-gun post, for the run that ignores stealth.
 const OPEN_ICE: Array[Vector3] = [Vector3(-14, 0, 0), Vector3(14, 0, 0), Vector3(28, 0, 2)]
 
@@ -28,6 +30,7 @@ var mission: Mission
 var rules: MissionRules
 var dynamiter: Specialist
 var marksman: Specialist
+var partisan: Specialist
 var item: Carryable
 
 var elapsed := 0.0
@@ -50,6 +53,7 @@ func _init(tree: SceneTree, m: Mission, r: MissionRules, specialists: Array[Spec
 	rules = r
 	dynamiter = specialists[0]
 	marksman = specialists[1]
+	partisan = specialists[2]
 	item = (m.objectives()[0] as StealObjective).item_node()
 	for g in m.guards():
 		closest[String(g.name)] = INF
@@ -102,6 +106,7 @@ func go(unit: Unit, pos: Vector3) -> bool:
 func play() -> void:
 	_mark("the Marksman to the dug-out, the Dynamiter down on his belly")
 	_walk(marksman, MARKSMAN_HOME)
+	_walk(partisan, PARTISAN_HOME)
 	dynamiter.set_stance(Unit.Stance.CRAWLING)
 	for p in WAY_IN:
 		if not await go(dynamiter, p):

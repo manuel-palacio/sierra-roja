@@ -204,6 +204,15 @@ func condition_lines() -> PackedStringArray:
 	return lines
 
 
+## The mission's barbed wire.
+func fences() -> Array[WireFence]:
+	var out: Array[WireFence] = []
+	for node in find_children("*", "StaticBody3D", true, false):
+		if node is WireFence:
+			out.append(node)
+	return out
+
+
 func extraction() -> Area3D:
 	return get_node_or_null("Extraction") as Area3D
 
@@ -349,11 +358,13 @@ func _lower_to_ground(navmesh: NavigationMesh) -> void:
 	navmesh.set_vertices(vertices)
 
 
-## Spawns the Dynamiter and the Marksman at the two specialist spawns, on this mission's navmesh.
+## Spawns the Dynamiter and the Marksman at the first two specialist spawns, and the Partisan at
+## a third where the mission has one, on this mission's navmesh.
 func spawn_specialists() -> Array[Specialist]:
 	var out: Array[Specialist] = []
 	var spawns := specialist_spawns()
-	var scenes := ["res://scenes/units/specialist.tscn", "res://scenes/units/marksman.tscn"]
+	var scenes := ["res://scenes/units/specialist.tscn", "res://scenes/units/marksman.tscn",
+			"res://scenes/units/partisan.tscn"]
 	for i in mini(spawns.size(), scenes.size()):
 		var s := (load(scenes[i]) as PackedScene).instantiate() as Specialist
 		add_child(s)
@@ -516,6 +527,8 @@ func save_state() -> Dictionary:
 		"bodies": bodies,
 		"charges": charges,
 		"rules": rules.save_state() if rules else {},
+		"fences_cut": fences().filter(func(f: WireFence) -> bool: return f.cut).map(
+				func(f: WireFence) -> String: return String(f.name)),
 	}
 
 
@@ -545,6 +558,9 @@ func load_state(d: Dictionary) -> void:
 		var charge := PlantedCharge.new()
 		add_child(charge)
 		charge.load_state(e)
+	var cut: Array = d.get("fences_cut", [])
+	for fence in fences():
+		fence.set_cut(cut.has(String(fence.name)))
 	rules.load_state(d["rules"])
 	state_loaded.emit()
 

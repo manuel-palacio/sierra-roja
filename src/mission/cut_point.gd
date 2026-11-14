@@ -10,6 +10,8 @@ signal was_cut()
 ## Seconds of standing still it takes.
 const CUT_SECONDS := 4.0
 
+## Only someone with this ability can cut here ("wirecutter" for a WireFence); "" for anyone.
+@export var needs_ability := ""
 ## The TelegraphPole whose wires come down, from the mission. May be empty.
 @export var pole: NodePath
 
@@ -45,6 +47,8 @@ func settle(ground: Callable) -> void:
 
 
 func can_interact(user: Specialist) -> bool:
+	if needs_ability != "" and (user == null or not user.has_ability(needs_ability)):
+		return false
 	return not cut and cutter == null and super(user)
 
 

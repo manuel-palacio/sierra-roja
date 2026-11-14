@@ -8,7 +8,7 @@ extends RefCounted
 ## side to the foot of the store's wall, the charge, and away into the open country to the
 ## south-east before it goes. A figure lying down is seen only within six metres, and the route
 ## keeps farther than that from every beat. What the blast brings is fair, as at the bridge.
-## The Marksman goes through the wood to the hollow.
+## The Marksman and the Partisan go through the wood to the hollow.
 
 ## Game seconds.
 const CAP := 480.0
@@ -26,6 +26,8 @@ const WAY_DOWN: Array[Vector3] = [Vector3(50, 0, -26.5), Vector3(50, 0, -2), Vec
 const CLEAR_OF_IT := Vector3(47, 0, 13)
 const WAY_HOME: Array[Vector3] = [Vector3(46, 0, 26), Vector3(44.5, 0, 34.5)]
 const MARKSMAN_HOME: Array[Vector3] = [Vector3(-20, 0, 39), Vector3(10, 0, 40), Vector3(42.5, 0, 36)]
+## The Partisan goes with the Marksman, a little behind and to one side.
+const PARTISAN_HOME: Array[Vector3] = [Vector3(-21, 0, 38), Vector3(9, 0, 39), Vector3(45.3, 0, 36.4)]
 ## Upright straight at the guns, for the run that ignores stealth.
 const AT_THE_GUNS: Array[Vector3] = [Vector3(-20, 0, 24), Vector3(-6, 0, 10), Vector3(-6, 0, 0)]
 
@@ -33,6 +35,7 @@ var mission: Mission
 var rules: MissionRules
 var dynamiter: Specialist
 var marksman: Specialist
+var partisan: Specialist
 var cut: CutObjective
 var destroy: DestroyObjective
 
@@ -57,6 +60,7 @@ func _init(tree: SceneTree, m: Mission, r: MissionRules, specialists: Array[Spec
 	rules = r
 	dynamiter = specialists[0]
 	marksman = specialists[1]
+	partisan = specialists[2]
 	cut = m.objectives()[0] as CutObjective
 	destroy = m.objectives()[1] as DestroyObjective
 	for g in m.guards():
@@ -111,6 +115,7 @@ func go(unit: Unit, pos: Vector3) -> bool:
 func play() -> void:
 	_mark("the Marksman through the wood, the Dynamiter down on his belly")
 	_walk(marksman, MARKSMAN_HOME)
+	_walk(partisan, PARTISAN_HOME)
 	dynamiter.set_stance(Unit.Stance.CRAWLING)
 	for p in WAY_ROUND:
 		if not await go(dynamiter, p):

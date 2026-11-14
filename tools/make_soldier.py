@@ -8,7 +8,7 @@ The library's mannequin is a well-proportioned, fully animated human with no clo
 This script paints it by body part: every triangle is given one region (skin, hair, jacket,
 trousers, boots, belt) from the bone that moves it and its height, and its texture coordinates
 are pointed at that region's square in an 8 x 1 palette image. A uniform is then just a palette:
-`uniform-guard.png`, `uniform-dynamiter.png`, `uniform-marksman.png`, `uniform-prisoner.png`. Only the animations in KEEP
+`uniform-guard.png`, `uniform-dynamiter.png`, `uniform-marksman.png`, `uniform-prisoner.png`, `uniform-partisan.png`. Only the animations in KEEP
 are kept.
 Helmets, caps, rifles and bags are added in the game (src/units/soldier_gear.gd).
 """
@@ -41,6 +41,8 @@ PALETTES = {
     # The pair in Russia: white snow smocks.
     "dynamiter_russia": ["#c89673", "#1c1a1c", "#e6e8ea", "#dfe2e6", "#4a4038", "#8a7a5c"],
     "marksman_russia": ["#d4a482", "#4a3423", "#e2e5e8", "#d9dde2", "#3a2f28", "#7a6a50"],
+    # The partisan who goes with them there: the same white, over felt boots.
+    "partisan": ["#cfa07e", "#6b5a44", "#e4e6e6", "#dcdfe0", "#8c8778", "#5a4a36"],
 }
 
 # The clips the game uses or is likely to use next; the rest are left out of the model.

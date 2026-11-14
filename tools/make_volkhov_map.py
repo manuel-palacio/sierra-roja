@@ -43,7 +43,8 @@ FEATURES = [
     (MOUND, ADD, [(6, 26)], 1.0, 1.4, 0.6, None, -1),
 ]
 
-SPECIALIST_SPAWNS = [(-46, 34), (-44, 36.5)]
+# The Dynamiter, the Marksman, and the Partisan who goes with them.
+SPECIALIST_SPAWNS = [(-46, 34), (-44, 36.5), (-47.5, 37)]
 # name, route points; the guard starts at the first.
 GUARDS = [
     ("Post", [(10.5, -6), (10.5, 4)]),
@@ -63,6 +64,8 @@ WALLS = [
     [(24, 20), (33, 21)],
     [(16, 26), (22, 28)],
 ]
+# Barbed wire along the east bank north of the machine-gun post: cut, it is the short way home.
+FENCES = [((10, -28), (10, -9), 0.5)]
 TOWERS = []
 CARTS = [(25.0, 6.5, 0.4)]
 SETTLEMENT = [
@@ -123,7 +126,8 @@ TEXTS = {
     "objectives": [
         "Cross the frozen river and take the orders from the command post (F at the table).",
         "Bring them back across the river to the dug-out. F puts them down; whoever holds them cannot carry a body.",
-        "Lose either one and the mission fails.",
+        "A partisan goes with you. Only he can cut the wire on the east bank (F at the marked span, standing still).",
+        "Lose any one of the three and the mission fails.",
     ],
 }
 
@@ -132,7 +136,7 @@ if __name__ == "__main__":
     write(mission(
         NAME="volkhov", NODE="Volkhov", SEED=41, SEASON="snow", LIGHT="dusk", SNOWFALL=True, DRESS="russia",
         NOISE=0.3, BOUNDS=BOUNDS, PLAIN=PLAIN, FEATURES=FEATURES, SPECIALIST_SPAWNS=SPECIALIST_SPAWNS, GUARDS=GUARDS,
-        EXTRACTION=EXTRACTION, WALLS=WALLS, BUILDINGS=BUILDINGS, CRATES=CRATES, SCATTERS=SCATTERS, CLEAR=CLEAR,
+        EXTRACTION=EXTRACTION, WALLS=WALLS, FENCES=FENCES, BUILDINGS=BUILDINGS, CRATES=CRATES, SCATTERS=SCATTERS, CLEAR=CLEAR,
         PLACED=PLACED, LAMPS=LAMPS, POLE_LINES=POLE_LINES, TOWERS=TOWERS, CARTS=CARTS, SETTLEMENT=SETTLEMENT,
         OBJECTIVES=OBJECTIVES, TEXTS=TEXTS,
     ))

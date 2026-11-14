@@ -13,6 +13,8 @@ enum Stance { STANDING, CRAWLING }
 
 const LAYER_WORLD := 1
 const LAYER_UNITS := 2
+## Wire: it stops feet and is seen and shot through (see WireFence).
+const LAYER_FENCE := 4
 ## The group of everyone a guard reacts to on sight, a searchlight catches and a blast kills:
 ## the specialists, and whoever they bring out with them.
 const HUNTED := "hunted"
@@ -35,10 +37,10 @@ var _nav_map := RID()
 
 
 func _ready() -> void:
-	# Layer 1 is the world; units sit on layer 2 and collide with the world only, so sight
-	# rays and nav-bake collision never see them.
+	# Layer 1 is the world; units sit on layer 2 and collide with the world and with wire, so
+	# sight rays and nav-bake collision never see them.
 	collision_layer = LAYER_UNITS
-	collision_mask = LAYER_WORLD
+	collision_mask = LAYER_WORLD | LAYER_FENCE
 	if stats == null:
 		stats = Stats.new()
 	hp = stats.max_hp

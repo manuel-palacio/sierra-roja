@@ -15,11 +15,11 @@ const REFRESH_INTERVAL := 0.1
 
 const LABELS := {
 	&"knife": "Knife", &"pistol": "Pistol", &"rifle": "Rifle", &"charge": "Charge", &"carry": "Carry",
-	&"stone": "Stone",
+	&"stone": "Stone", &"wirecutter": "Wire cutter",
 }
 ## What the keyboard does, for fingers: the button's word, and the key it stands for.
 const TOUCH_BUTTONS: Array[Array] = [
-	["Both", KEY_3], ["Crawl", KEY_C], ["Use", KEY_F], ["Map", KEY_M], ["Save", KEY_O], ["Load", KEY_L],
+	["All", KEY_4], ["Crawl", KEY_C], ["Use", KEY_F], ["Map", KEY_M], ["Save", KEY_O], ["Load", KEY_L],
 	["Pause", KEY_SPACE],
 ]
 const TOUCH_BUTTON_SIZE := Vector2(70, 46)
@@ -31,7 +31,9 @@ const GUARD_STATES := {
 	GuardBrain.State.INVESTIGATE: "Searching", GuardBrain.State.ALARM: "Alarmed",
 }
 const GUARD_PORTRAIT_SIZE := Vector2(60, 60)
-const KEYS := { &"knife": "Q", &"pistol": "R", &"rifle": "E", &"charge": "E", &"carry": "F", &"stone": "T" }
+## What each of them is called.
+const NAMES := { &"dynamiter": "Dynamiter", &"marksman": "Marksman", &"partisan": "Partisan" }
+const KEYS := { &"knife": "Q", &"pistol": "R", &"rifle": "E", &"charge": "E", &"carry": "F", &"stone": "T", &"wirecutter": "E" }
 
 ## Called by Restart. The default reloads the scene; tests replace it.
 var restart_action := func() -> void: get_tree().reload_current_scene()
@@ -388,7 +390,7 @@ func _build_portraits() -> void:
 	var row := bottom_bar.get_child(0) as HBoxContainer
 	for i in _specialists.size():
 		var s := _specialists[i]
-		var who := &"dynamiter" if s.has_ability("charge") else &"marksman"
+		var who := &"dynamiter" if s.has_ability("charge") else (&"partisan" if s.has_ability("wirecutter") else &"marksman")
 		var panel := _control(PanelContainer.new()) as PanelContainer
 		panel.add_theme_stylebox_override("panel", UiStyle.box())
 		var across := _control(HBoxContainer.new())
@@ -405,7 +407,7 @@ func _build_portraits() -> void:
 		box.add_theme_constant_override("separation", 5)
 		across.add_child(box)
 		var name_label := _label("")
-		name_label.set_meta("who", "Dynamiter" if who == &"dynamiter" else "Marksman")
+		name_label.set_meta("who", NAMES[who])
 		box.add_child(name_label)
 		_name_labels.append(name_label)
 		var bar := ProgressBar.new()

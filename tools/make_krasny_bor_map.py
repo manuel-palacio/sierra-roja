@@ -32,7 +32,8 @@ FEATURES = [
     (PATH, SET, [(-110, -39), (-20, -37), (34, -37), (110, -39)], 1.8, 2.5, PLAIN, None, ROAD),
 ]
 
-SPECIALIST_SPAWNS = [(-44, 38), (-42, 40)]
+# The Dynamiter, the Marksman, and the Partisan who goes with them.
+SPECIALIST_SPAWNS = [(-44, 38), (-42, 40), (-45.5, 40.5)]
 # name, route points; the guard starts at the first.
 GUARDS = [
     ("GunLine", [(-24, 8.5), (14, 8.5)]),
@@ -49,13 +50,15 @@ EXTRACTION = (44, 35)
 EXTRACTION_FIRE = False
 WALLS = [
     # The store's yard, with its gate in the west wall.
-    ([(29, -2), (39, -2)], HIGH), ([(39, -2), (39, 6)], HIGH), ([(39, 6), (29, 6)], HIGH),
+    ([(29, -2), (39, -2)], HIGH), ([(39, -2), (39, 0.5)], HIGH), ([(39, 3.5), (39, 6)], HIGH), ([(39, 6), (29, 6)], HIGH),
     ([(29, 6), (29, 3.8)], HIGH), ([(29, 0.8), (29, -2)], HIGH),
     # A sandbagged pit round the front of each gun.
     ([(-27, 4.5), (-27, 6.6), (-21, 6.6), (-21, 4.5)], 1.0, "sandbags"),
     ([(-9, 4.5), (-9, 6.6), (-3, 6.6), (-3, 4.5)], 1.0, "sandbags"),
     ([(9, 4.5), (9, 6.6), (15, 6.6), (15, 4.5)], 1.0, "sandbags"),
 ]
+# Where the east wall of the yard was never finished: wire, which the Partisan can cut.
+FENCES = [((39, 0.5), (39, 3.5), 0.5)]
 # The battery's tower, its light on the ground in front of the guns.
 TOWERS = [(17.0, -3.0, 100, 45, 15)]
 CARTS = [(-12.0, -6.0, 0.8)]
@@ -125,7 +128,8 @@ TEXTS = {
     "objectives": [
         "Cut the telephone line at its three marked poles (F, and stand still for four seconds).",
         "Blow up the artillery store with the Dynamiter's charge. In any order.",
-        "Then both of you back to the wood. Lose either one and the mission fails.",
+        "A partisan goes with you. Only he can cut the wire in the east wall of the store's yard (F there, standing still).",
+        "Then all three of you back to the wood. Lose any one and the mission fails.",
     ],
 }
 
@@ -135,7 +139,7 @@ if __name__ == "__main__":
         NAME="krasny_bor", NODE="KrasnyBor", SEED=43, SEASON="snow", NIGHT=True, LIGHT="predawn", SNOWFALL=True,
         DRESS="russia", NOISE=0.3, BOUNDS=BOUNDS, PLAIN=PLAIN, FEATURES=FEATURES,
         SPECIALIST_SPAWNS=SPECIALIST_SPAWNS, GUARDS=GUARDS, EXTRACTION=EXTRACTION, EXTRACTION_FIRE=EXTRACTION_FIRE,
-        TARGET=TARGET, TARGET_STACK=TARGET_STACK, WALLS=WALLS, BUILDINGS=BUILDINGS, CRATES=CRATES, SCATTERS=SCATTERS,
+        TARGET=TARGET, TARGET_STACK=TARGET_STACK, WALLS=WALLS, FENCES=FENCES, BUILDINGS=BUILDINGS, CRATES=CRATES, SCATTERS=SCATTERS,
         CLEAR=CLEAR, PLACED=PLACED, LAMPS=LAMPS, POLE_LINES=POLE_LINES, CUT_POINTS=CUT_POINTS, TOWERS=TOWERS,
         CARTS=CARTS, SETTLEMENT=SETTLEMENT, OBJECTIVES=OBJECTIVES, TEXTS=TEXTS,
     ))

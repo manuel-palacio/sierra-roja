@@ -56,7 +56,7 @@ func test_it_is_a_winter_dusk_with_seven_guards_in_blue() -> void:
 	assert_eq(mission.dress, &"russia")
 	assert_eq(mission.guards().size(), 7)
 	assert_eq(mission.title, "The orders")
-	assert_eq(mission.briefing_lines.size(), 3)
+	assert_eq(mission.briefing_lines.size(), 4)
 
 
 func test_the_objective_is_to_steal_the_orders() -> void:

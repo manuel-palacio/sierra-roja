@@ -80,6 +80,16 @@ def stone(d, s):
         d.ellipse((x * s - r, y * s - r, x * s + r, y * s + r), fill=CREAM, outline=INK, width=6)
 
 
+def wirecutter(d, s):
+    # Two handles crossing at a pivot, two short jaws, and a strand of wire between them.
+    shape(d, [(0.16, 0.84), (0.24, 0.90), (0.56, 0.50), (0.48, 0.44)], s)
+    shape(d, [(0.84, 0.84), (0.76, 0.90), (0.44, 0.50), (0.52, 0.44)], s)
+    shape(d, [(0.44, 0.48), (0.56, 0.48), (0.66, 0.24), (0.58, 0.20), (0.50, 0.34), (0.42, 0.20), (0.34, 0.24)], s)
+    d.ellipse((0.45 * s, 0.44 * s, 0.55 * s, 0.54 * s), fill=INK)
+    d.line([(0.12 * s, 0.16 * s), (0.88 * s, 0.10 * s)], fill=INK, width=22)
+    d.line([(0.12 * s, 0.16 * s), (0.88 * s, 0.10 * s)], fill=CREAM, width=10)
+
+
 def carry(d, s):
     d.ellipse((0.34 * s, 0.26 * s, 0.50 * s, 0.42 * s), fill=CREAM, outline=INK, width=10)  # the carrier's head
     shape(d, [(0.34, 0.44), (0.52, 0.44), (0.56, 0.68), (0.50, 0.92), (0.40, 0.92), (0.42, 0.70), (0.34, 0.92),
@@ -94,5 +104,5 @@ if __name__ == "__main__":
     title = resvg_py.svg_to_bytes(svg_path=str(PORTRAITS.parent / "title" / "title.svg"), width=TITLE_WIDTH)
     (OUT / "title.png").write_bytes(title)
     print("wrote", "title.png")
-    for name, draw_it in (("knife", knife), ("charge", charge), ("pistol", pistol), ("rifle", rifle), ("carry", carry), ("stone", stone)):
+    for name, draw_it in (("knife", knife), ("charge", charge), ("pistol", pistol), ("rifle", rifle), ("carry", carry), ("stone", stone), ("wirecutter", wirecutter)):
         icon(name, draw_it)

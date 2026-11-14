@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://src/terrain/cart.gd" id="13_cart"]
 [ext_resource type="Script" path="res://src/terrain/settlement_prop.gd" id="14_settled"]
 [ext_resource type="Script" path="res://src/mission/objectives/destroy_objective.gd" id="15_destroy"]
+[ext_resource type="Script" path="res://src/terrain/wire_fence.gd" id="25_wire"]
 [ext_resource type="Script" path="res://src/mission/objectives/steal_objective.gd" id="19_steal"]
 [ext_resource type="Script" path="res://src/mission/carryable.gd" id="20_item"]
 [ext_resource type="PackedScene" path="res://assets/props/nature/rock_largeA.glb" id="m_rock_largeA"]
@@ -212,7 +213,7 @@ light = &"dusk"
 snowfall = true
 dress = &"russia"
 title = "The orders"
-briefing_lines = PackedStringArray("Cross the frozen river and take the orders from the command post (F at the table).", "Bring them back across the river to the dug-out. F puts them down; whoever holds them cannot carry a body.", "Lose either one and the mission fails.")
+briefing_lines = PackedStringArray("Cross the frozen river and take the orders from the command post (F at the table).", "Bring them back across the river to the dug-out. F puts them down; whoever holds them cannot carry a body.", "A partisan goes with you. Only he can cut the wire on the east bank (F at the marked span, standing still).", "Lose any one of the three and the mission fails.")
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavMesh_bridge")
@@ -249,6 +250,12 @@ snowy = true
 script = ExtResource("5_wall")
 points = PackedVector2Array(16, 26, 22, 28)
 snowy = true
+
+[node name="Wire1" type="StaticBody3D" parent="Nav"]
+script = ExtResource("25_wire")
+from = Vector2(10, -28)
+to = Vector2(10, -9)
+cut_at = 0.5
 
 [node name="CommandPost" type="StaticBody3D" parent="Nav"]
 transform = Transform3D(1.00000, 0, -0.00000, 0, 1, 0, 0.00000, 0, 1.00000, 30, 0, -6)
@@ -519,6 +526,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 0, 34)
 
 [node name="Specialist2" type="Marker3D" parent="SpecialistSpawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 36.5)
+
+[node name="Specialist3" type="Marker3D" parent="SpecialistSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.5, 0, 37)
 
 [node name="GuardSpawns" type="Node3D" parent="."]
 

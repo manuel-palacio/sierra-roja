@@ -25,7 +25,7 @@ FLAT_COLOURS = {"Wheat": (0.74, 0.62, 0.32)}
 PLAIN_SHAPES = ("barrel", "box", "box-large")
 
 DEFAULTS = dict(SEED=7, NOISE=0.45, NAV_FLOOR=-6, BRIDGE=False, TARGET=(0, 0, 0), TARGET_STACK=[], WALLS=[], BUILDINGS=[],
-                CRATES=[], SCATTERS=[], CLEAR=[], PLACED=[], LAMPS=[], TEXTS={}, POLE_LINES=[], RIVER_COURSE=[], TOWERS=[], CARTS=[], SETTLEMENT=[], NIGHT=False, LAND=None, OBJECTIVES=None, SEASON="summer", LIGHT="dawn", SNOWFALL=False, DRESS="", SEA=None, WATER=None, CROSSING=None, CUT_POINTS=[], EXTRACTION_FIRE=True, EXTRACTION_GROUND=None)
+                CRATES=[], SCATTERS=[], CLEAR=[], PLACED=[], LAMPS=[], TEXTS={}, POLE_LINES=[], RIVER_COURSE=[], TOWERS=[], CARTS=[], SETTLEMENT=[], FENCES=[], NIGHT=False, LAND=None, OBJECTIVES=None, SEASON="summer", LIGHT="dawn", SNOWFALL=False, DRESS="", SEA=None, WATER=None, CROSSING=None, CUT_POINTS=[], EXTRACTION_FIRE=True, EXTRACTION_GROUND=None)
 
 
 # What the tables may say where the game knows only certain words: anything else is a slip that
@@ -219,6 +219,8 @@ def write_scene(m):
          '[ext_resource type="Script" path="res://src/terrain/cart.gd" id="13_cart"]',
          '[ext_resource type="Script" path="res://src/terrain/settlement_prop.gd" id="14_settled"]',
          '[ext_resource type="Script" path="res://src/mission/objectives/destroy_objective.gd" id="15_destroy"]']
+    if m.FENCES:
+        o.append('[ext_resource type="Script" path="res://src/terrain/wire_fence.gd" id="25_wire"]')
     if m.CROSSING:
         o.append('[ext_resource type="Script" path="res://src/terrain/boat_crossing.gd" id="21_crossing"]')
     if any(objective["kind"] == "cut" for objective in objectives(m)):
@@ -344,6 +346,10 @@ def write_scene(m):
         if kind:
             o.append(f'kind = &"{kind}"')
         o += snowy + [""]
+    for i, ((x1, z1), (x2, z2), cut_at) in enumerate(m.FENCES):
+        # Barbed wire from one point to another, and where along it (0 to 1) it can be cut.
+        o += [f'[node name="Wire{i + 1}" type="StaticBody3D" parent="Nav"]', 'script = ExtResource("25_wire")',
+              f"from = Vector2({x1}, {z1})", f"to = Vector2({x2}, {z2})", f"cut_at = {cut_at}", ""]
     for building in BUILDINGS:
         # name, x, z, turn, size, roof height, ruin, then optionally: enterable, storeys, style.
         name, x, z, rot, size, roof, ruin = building[:7]

@@ -82,8 +82,8 @@ msgstr "Corta la línea telefónica en sus tres postes marcados (F, y quieto cua
 msgid "Blow up the artillery store with the Dynamiter's charge. In any order."
 msgstr "Vuela el polvorín de artillería con la carga del Dinamitero. En cualquier orden."
 
-msgid "Then both of you back to the wood. Lose either one and the mission fails."
-msgstr "Después, los dos de vuelta al bosque. Si cae uno de los dos, la misión fracasa."
+msgid "Then all three of you back to the wood. Lose any one and the mission fails."
+msgstr "Después, los tres de vuelta al bosque. Si cae uno, la misión fracasa."
 
 msgid "Destroy the railway bridge with the Dynamiter's charge."
 msgstr "Destruye el puente del ferrocarril con la carga del Dinamitero."
@@ -103,14 +103,14 @@ msgstr "Doble clic"
 msgid "Run (the Dynamiter's boots are heard)"
 msgstr "Corre (las botas del Dinamitero se oyen)"
 
-msgid "1 / 2, or click one"
-msgstr "1 / 2, o clic en uno"
+msgid "1 / 2 / 3, or click one"
+msgstr "1 / 2 / 3, o clic en uno"
 
-msgid "Select the Dynamiter / the Marksman (again: find them)"
-msgstr "Dinamitero / Tirador (otra vez: lo busca)"
+msgid "Select one of them (again: find them)"
+msgstr "Selecciona a uno (otra vez: lo busca)"
 
-msgid "Select both: they move and crawl together"
-msgstr "Los dos: se mueven y se arrastran juntos"
+msgid "Select all: they move and crawl together (3 too, with two)"
+msgstr "Todos: se mueven y se arrastran juntos (también 3, si son dos)"
 
 msgid "Click a guard"
 msgstr "Clic en un guardia"
@@ -124,8 +124,8 @@ msgstr "Cuerpo a tierra / en pie"
 msgid "Knife (Dynamiter), then click a guard"
 msgstr "Cuchillo (Dinamitero), luego clic en un guardia"
 
-msgid "Charge at your feet (Dynamiter) / Rifle (Marksman)"
-msgstr "Carga a tus pies (Dinamitero) / Fusil (Tirador)"
+msgid "Charge at your feet (Dynamiter) / Rifle (Marksman) / Cut wire (Partisan)"
+msgstr "Carga (Dinamitero) / Fusil (Tirador) / Cortar alambre (Partisano)"
 
 msgid "Pistol, then click a guard"
 msgstr "Pistola, luego clic en un guardia"
@@ -163,8 +163,8 @@ msgstr "Doble toque"
 msgid "Tap one of them"
 msgstr "Toca a uno de ellos"
 
-msgid "Select the Dynamiter or the Marksman"
-msgstr "Selecciona al Dinamitero o al Tirador"
+msgid "Select them"
+msgstr "Lo selecciona"
 
 msgid "Tap a guard"
 msgstr "Toca a un guardia"
@@ -184,8 +184,8 @@ msgstr "Pellizca para el zoom, gira para girar la cámara"
 msgid "Pictures, bottom right"
 msgstr "Dibujos, abajo a la derecha"
 
-msgid "Knife, charge, pistol, rifle, carry, stone"
-msgstr "Cuchillo, carga, pistola, fusil, cargar, piedra"
+msgid "Knife, charge, pistol, rifle, carry, stone, wire cutter"
+msgstr "Cuchillo, carga, pistola, fusil, cargar, piedra, cizalla"
 
 msgid "Tap one, then its target. A stone brings guards to look"
 msgstr "Toca uno y luego su objetivo. Una piedra atrae a los guardias"
@@ -193,8 +193,8 @@ msgstr "Toca uno y luego su objetivo. Una piedra atrae a los guardias"
 msgid "Buttons, top right"
 msgstr "Botones, arriba a la derecha"
 
-msgid "Both, crawl, use, map, save, load, pause"
-msgstr "Los dos, a rastras, usar, mapa, guardar, cargar, pausa"
+msgid "All, crawl, use, map, save, load, pause"
+msgstr "Todos, a rastras, usar, mapa, guardar, cargar, pausa"
 
 msgid "The bridge"
 msgstr "El puente"
@@ -478,8 +478,8 @@ msgstr "Empezar"
 msgid "Enter or Space also start  ·  Credits and licences: /credits.txt"
 msgstr "Intro o Espacio también empiezan  ·  Créditos y licencias: /credits.txt"
 
-msgid "Both"
-msgstr "Los dos"
+msgid "All"
+msgstr "Todos"
 
 msgid "Crawl"
 msgstr "A rastras"
@@ -609,3 +609,27 @@ msgstr "Nieve: andar y correr dejan huellas durante un rato, y el guardia que la
 
 msgid "In your white smocks, crawling in the snow, you are seen only from very close."
 msgstr "Con vuestros blusones blancos, a rastras por la nieve, solo os ven desde muy cerca."
+
+msgid "Partisan"
+msgstr "Partisano"
+
+msgid "Wire cutter"
+msgstr "Cizalla"
+
+msgid "Wire: the Partisan cuts it (F)"
+msgstr "Alambrada: la corta el Partisano (F)"
+
+msgid "Cutting the wire: stand still"
+msgstr "Cortando la alambrada: no te muevas"
+
+msgid "no wire to cut here"
+msgstr "aquí no hay alambrada que cortar"
+
+msgid "A partisan goes with you. Only he can cut the wire on the east bank (F at the marked span, standing still)."
+msgstr "Un partisano va con vosotros. Solo él puede cortar la alambrada de la orilla este (F en el tramo marcado, sin moverse)."
+
+msgid "Lose any one of the three and the mission fails."
+msgstr "Si cae uno de los tres, la misión fracasa."
+
+msgid "A partisan goes with you. Only he can cut the wire in the east wall of the store's yard (F there, standing still)."
+msgstr "Un partisano va con vosotros. Solo él puede cortar la alambrada del muro este del patio del polvorín (F allí, sin moverse)."

@@ -13,6 +13,7 @@ const DIM := Color(0.62, 0.60, 0.52)
 const PORTRAITS := {
 	&"dynamiter": preload("res://assets/ui/portrait-dynamiter.png"),
 	&"marksman": preload("res://assets/ui/portrait-marksman.png"),
+	&"partisan": preload("res://assets/ui/portrait-partisan.png"),
 	&"guard": preload("res://assets/ui/portrait-guard.png"),
 	&"guard_winter": preload("res://assets/ui/portrait-guard_winter.png"),
 	&"guard_blue": preload("res://assets/ui/portrait-guard_blue.png"),
@@ -24,6 +25,7 @@ const ICONS := {
 	&"rifle": preload("res://assets/ui/icon-rifle.png"),
 	&"carry": preload("res://assets/ui/icon-carry.png"),
 	&"stone": preload("res://assets/ui/icon-stone.png"),
+	&"wirecutter": preload("res://assets/ui/icon-wirecutter.png"),
 }
 
 

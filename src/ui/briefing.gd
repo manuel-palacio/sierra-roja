@@ -15,12 +15,12 @@ const TEXT_WIDTH := 470.0
 const CONTROLS: Array[Array] = [
 	["Left click", "Move the selected specialist"],
 	["Double-click", "Run (the Dynamiter's boots are heard)"],
-	["1 / 2, or click one", "Select the Dynamiter / the Marksman (again: find them)"],
-	["3", "Select both: they move and crawl together"],
+	["1 / 2 / 3, or click one", "Select one of them (again: find them)"],
+	["4", "Select all: they move and crawl together (3 too, with two)"],
 	["Click a guard", "Show what it can see: red even crawling, yellow standing"],
 	["C", "Crawl / stand"],
 	["Q", "Knife (Dynamiter), then click a guard"],
-	["E", "Charge at your feet (Dynamiter) / Rifle (Marksman)"],
+	["E", "Charge at your feet (Dynamiter) / Rifle (Marksman) / Cut wire (Partisan)"],
 	["R", "Pistol, then click a guard"],
 	["T", "Throw a stone: click where; guards in earshot go and look"],
 	["F", "Use, take, put down or cut. Carry or drop a body (Dynamiter)"],
@@ -33,13 +33,13 @@ const CONTROLS: Array[Array] = [
 const TOUCH_CONTROLS: Array[Array] = [
 	["Tap", "Move the selected specialist"],
 	["Double tap", "Run (the Dynamiter's boots are heard)"],
-	["Tap one of them", "Select the Dynamiter or the Marksman"],
+	["Tap one of them", "Select them"],
 	["Tap a guard", "Show what it can see: red even crawling, yellow standing"],
 	["Drag", "Scroll the view"],
 	["Two fingers", "Pinch to zoom, twist to turn the camera"],
-	["Pictures, bottom right", "Knife, charge, pistol, rifle, carry, stone"],
+	["Pictures, bottom right", "Knife, charge, pistol, rifle, carry, stone, wire cutter"],
 	["", "Tap one, then its target. A stone brings guards to look"],
-	["Buttons, top right", "Both, crawl, use, map, save, load, pause"],
+	["Buttons, top right", "All, crawl, use, map, save, load, pause"],
 ]
 const KEYS_HINT := "Enter or Space also start  ·  Credits and licences: /credits.txt"
 const TOUCH_HINT := "Credits and licences: /credits.txt"

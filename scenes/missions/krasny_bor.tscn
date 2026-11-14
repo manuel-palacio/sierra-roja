@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://src/terrain/cart.gd" id="13_cart"]
 [ext_resource type="Script" path="res://src/terrain/settlement_prop.gd" id="14_settled"]
 [ext_resource type="Script" path="res://src/mission/objectives/destroy_objective.gd" id="15_destroy"]
+[ext_resource type="Script" path="res://src/terrain/wire_fence.gd" id="25_wire"]
 [ext_resource type="Script" path="res://src/mission/objectives/cut_objective.gd" id="23_cutting"]
 [ext_resource type="Script" path="res://src/mission/cut_point.gd" id="24_cut"]
 [ext_resource type="PackedScene" path="res://assets/props/nature/rock_largeA.glb" id="m_rock_largeA"]
@@ -220,7 +221,7 @@ snowfall = true
 dress = &"russia"
 night = true
 title = "The guns"
-briefing_lines = PackedStringArray("Cut the telephone line at its three marked poles (F, and stand still for four seconds).", "Blow up the artillery store with the Dynamiter's charge. In any order.", "Then both of you back to the wood. Lose either one and the mission fails.")
+briefing_lines = PackedStringArray("Cut the telephone line at its three marked poles (F, and stand still for four seconds).", "Blow up the artillery store with the Dynamiter's charge. In any order.", "A partisan goes with you. Only he can cut the wire in the east wall of the store's yard (F there, standing still).", "Then all three of you back to the wood. Lose any one and the mission fails.")
 
 [node name="Nav" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavMesh_bridge")
@@ -275,48 +276,60 @@ snowy = true
 
 [node name="Wall2" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
-points = PackedVector2Array(39, -2, 39, 6)
+points = PackedVector2Array(39, -2, 39, 0.5)
 wall_height = 2.4
 snowy = true
 
 [node name="Wall3" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
-points = PackedVector2Array(39, 6, 29, 6)
+points = PackedVector2Array(39, 3.5, 39, 6)
 wall_height = 2.4
 snowy = true
 
 [node name="Wall4" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
-points = PackedVector2Array(29, 6, 29, 3.8)
+points = PackedVector2Array(39, 6, 29, 6)
 wall_height = 2.4
 snowy = true
 
 [node name="Wall5" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
-points = PackedVector2Array(29, 0.8, 29, -2)
+points = PackedVector2Array(29, 6, 29, 3.8)
 wall_height = 2.4
 snowy = true
 
 [node name="Wall6" type="StaticBody3D" parent="Nav"]
+script = ExtResource("5_wall")
+points = PackedVector2Array(29, 0.8, 29, -2)
+wall_height = 2.4
+snowy = true
+
+[node name="Wall7" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
 points = PackedVector2Array(-27, 4.5, -27, 6.6, -21, 6.6, -21, 4.5)
 wall_height = 1.0
 kind = &"sandbags"
 snowy = true
 
-[node name="Wall7" type="StaticBody3D" parent="Nav"]
+[node name="Wall8" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
 points = PackedVector2Array(-9, 4.5, -9, 6.6, -3, 6.6, -3, 4.5)
 wall_height = 1.0
 kind = &"sandbags"
 snowy = true
 
-[node name="Wall8" type="StaticBody3D" parent="Nav"]
+[node name="Wall9" type="StaticBody3D" parent="Nav"]
 script = ExtResource("5_wall")
 points = PackedVector2Array(9, 4.5, 9, 6.6, 15, 6.6, 15, 4.5)
 wall_height = 1.0
 kind = &"sandbags"
 snowy = true
+
+[node name="Wire1" type="StaticBody3D" parent="Nav"]
+script = ExtResource("25_wire")
+from = Vector2(39, 0.5)
+to = Vector2(39, 3.5)
+cut_at = 0.5
 
 [node name="DugOut" type="StaticBody3D" parent="Nav"]
 transform = Transform3D(1.00000, 0, -0.00000, 0, 1, 0, 0.00000, 0, 1.00000, -30, 0, -14)
@@ -604,6 +617,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 0, 38)
 
 [node name="Specialist2" type="Marker3D" parent="SpecialistSpawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42, 0, 40)
+
+[node name="Specialist3" type="Marker3D" parent="SpecialistSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.5, 0, 40.5)
 
 [node name="GuardSpawns" type="Node3D" parent="."]
 
