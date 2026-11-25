@@ -60,6 +60,8 @@ var language_button: Button
 
 ## Goes round the levels of Difficulty, and names the one in force.
 var difficulty_button: Button
+## Turns the first mission's tutorial on and off.
+var tutorial_button: Button
 ## The best win of the mission shown; hidden until there is one.
 var best_label: Label
 
@@ -140,6 +142,12 @@ func _init() -> void:
 		Difficulty.choose(Difficulty.next())
 		_word_missions())
 	choices.add_child(difficulty_button)
+	tutorial_button = UiStyle.button(Button.new(), 13)
+	tutorial_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	tutorial_button.pressed.connect(func() -> void:
+		Tutorial.set_enabled(not Tutorial.enabled())
+		_word_missions())
+	choices.add_child(tutorial_button)
 	_word_missions()
 	column.add_child(HSeparator.new())
 	# The mission on the left, the controls on the right: one above the other is too tall for a
@@ -206,6 +214,8 @@ func _word_missions() -> void:
 				if entry["place"] != "" else tr(entry["name"])]
 	language_button.text = Language.NAMES[Language.other()]
 	difficulty_button.text = tr("Guards: %s") % tr(Difficulty.NAMES[Difficulty.level])
+	tutorial_button.text = tr("Tutorial: %s") % tr("on" if Tutorial.enabled() else "off")
+	tutorial_button.visible = _index <= 0
 	var best := Campaign.best(Missions.id_at(_index))
 	best_label.visible = best != null
 	if best != null:

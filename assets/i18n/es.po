@@ -633,3 +633,72 @@ msgstr "Si cae uno de los tres, la misión fracasa."
 
 msgid "A partisan goes with you. Only he can cut the wire in the east wall of the store's yard (F there, standing still)."
 msgstr "Un partisano va con vosotros. Solo él puede cortar la alambrada del muro este del patio del polvorín (F allí, sin moverse)."
+
+msgid "Click the ground to send the Dynamiter there."
+msgstr "Haz clic en el suelo para mandar allí al Dinamitero."
+
+msgid "Tap the ground to send the Dynamiter there."
+msgstr "Toca el suelo para mandar allí al Dinamitero."
+
+msgid "Double-click to run. Careful: running boots are heard."
+msgstr "Doble clic para correr. Cuidado: las botas, al correr, se oyen."
+
+msgid "Double tap to run. Careful: running boots are heard."
+msgstr "Doble toque para correr. Cuidado: las botas, al correr, se oyen."
+
+msgid "Press C to crawl. Crawling, you are seen only from close by."
+msgstr "Pulsa C para ir a rastras. A rastras solo te ven de cerca."
+
+msgid "Tap Crawl. Crawling, you are seen only from close by."
+msgstr "Toca A rastras. A rastras solo te ven de cerca."
+
+msgid "Press 2, or click the Marksman, to give him the orders."
+msgstr "Pulsa 2, o haz clic en el Tirador, para darle a él las órdenes."
+
+msgid "Tap the Marksman to give him the orders."
+msgstr "Toca al Tirador para darle a él las órdenes."
+
+msgid "Press M for the map: every guard and the beat he walks."
+msgstr "Pulsa M para ver el mapa: cada guardia y la ronda que hace."
+
+msgid "Tap Map: every guard and the beat he walks."
+msgstr "Toca Mapa: cada guardia y la ronda que hace."
+
+msgid "Click a guard to see what he sees: red even crawling, yellow standing."
+msgstr "Haz clic en un guardia para ver lo que ve: rojo, hasta a rastras; amarillo, de pie."
+
+msgid "Tap a guard to see what he sees: red even crawling, yellow standing."
+msgstr "Toca a un guardia para ver lo que ve: rojo, hasta a rastras; amarillo, de pie."
+
+msgid "Press T, then click a spot nearby: a stone lands there, and guards in earshot go and look."
+msgstr "Pulsa T y haz clic en un punto cercano: allí cae una piedra, y los guardias que la oyen van a mirar."
+
+msgid "Tap the stone, then a spot nearby: it lands there, and guards in earshot go and look."
+msgstr "Toca la piedra y luego un punto cercano: cae allí, y los guardias que la oyen van a mirar."
+
+msgid "Space pauses the game. Paused, you can still look around and think."
+msgstr "Espacio pone el juego en pausa. En pausa puedes seguir mirando y pensar."
+
+msgid "Tap Pause. Paused, you can still look around and think."
+msgstr "Toca Pausa. En pausa puedes seguir mirando y pensar."
+
+msgid "That is all you need. The objective is at the top left; O saves and L loads. Good luck."
+msgstr "Con eso basta. El objetivo está arriba a la izquierda; O guarda y L carga. Suerte."
+
+msgid "That is all you need. The objective is at the top left; Save and Load are beside it. Good luck."
+msgstr "Con eso basta. El objetivo está arriba a la izquierda; Guardar y Cargar están al lado. Suerte."
+
+msgid "Skip"
+msgstr "Saltar"
+
+msgid "Got it"
+msgstr "Entendido"
+
+msgid "Tutorial: %s"
+msgstr "Tutorial: %s"
+
+msgid "on"
+msgstr "sí"
+
+msgid "off"
+msgstr "no"

@@ -69,7 +69,9 @@ address sets it too). The Spanish is in `assets/i18n/es.po`, looked up by the En
 the code and the scenes; `tests/ui/test_language.gd` fails when a text has none.
 
 The game opens on its title, which says what the game is and lists its six missions: `Start`, `Enter` or `Space` goes on, and `Continue`, once a mission is won,
-goes to the furthest mission that is open. Then comes a briefing with the objectives and these controls; `Start`, `Enter` or `Space`
+goes to the furthest mission that is open. Then comes a briefing with the objectives and these controls
+(and, the first time, a tutorial on the first mission: one thing to try at a time at the top of the screen,
+which `Skip` ends and the briefing's `Tutorial` button brings back); `Start`, `Enter` or `Space`
 begins. Sound starts after your first click or key press (browser rule).
 
 The missions are a campaign in date order: the briefing lists them with their place and date, tells

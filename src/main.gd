@@ -35,6 +35,8 @@ var charge_display: ChargeDisplay
 var hud: Hud
 ## The opening screen while it is up, else null.
 var briefing: Briefing
+## The first minute's guide, on the first mission, while it is up.
+var tutorial: Tutorial
 ## The title, over the briefing, until it is started.
 var title: TitleScreen
 ## Tests set this before the game starts, to have snow fall on a mission that has none.
@@ -160,7 +162,11 @@ func open_briefing() -> Briefing:
 		camera.edge_scroll_enabled = true
 		# Losing the window's focus pauses the game; Start means start.
 		player_input.set_paused(false)
-		player_input.orders_enabled = rules.result == MissionRules.Result.RUNNING)
+		player_input.orders_enabled = rules.result == MissionRules.Result.RUNNING
+		if Missions.current == 0 and Tutorial.enabled():
+			tutorial = Tutorial.new()
+			add_child(tutorial)
+			tutorial.setup(player_input, camera, specialists))
 	return briefing
 
 
