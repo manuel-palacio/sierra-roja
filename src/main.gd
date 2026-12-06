@@ -35,6 +35,7 @@ var charge_display: ChargeDisplay
 var hud: Hud
 ## The opening screen while it is up, else null.
 var briefing: Briefing
+var music: Music
 ## The first minute's guide, on the first mission, while it is up.
 var tutorial: Tutorial
 ## The title, over the briefing, until it is started.
@@ -112,6 +113,10 @@ func _ready() -> void:
 	add_child(objective_marker)
 	objective_marker.setup(camera, mission, rules)
 	add_child(SoundEffects.new())
+	music = Music.new()
+	add_child(music)
+	music.setup(mission, rules)
+	music.front_up = func() -> bool: return briefing != null or title != null
 	add_child(ShotDisplay.new())
 	add_child(StoneDisplay.new())
 	if rules.footprints != null:

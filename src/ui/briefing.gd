@@ -60,6 +60,8 @@ var language_button: Button
 
 ## Goes round the levels of Difficulty, and names the one in force.
 var difficulty_button: Button
+## Turns the music on and off.
+var music_button: Button
 ## Turns the first mission's tutorial on and off.
 var tutorial_button: Button
 ## The best win of the mission shown; hidden until there is one.
@@ -142,6 +144,12 @@ func _init() -> void:
 		Difficulty.choose(Difficulty.next())
 		_word_missions())
 	choices.add_child(difficulty_button)
+	music_button = UiStyle.button(Button.new(), 13)
+	music_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	music_button.pressed.connect(func() -> void:
+		Music.set_enabled(not Music.enabled())
+		_word_missions())
+	choices.add_child(music_button)
 	tutorial_button = UiStyle.button(Button.new(), 13)
 	tutorial_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	tutorial_button.pressed.connect(func() -> void:
@@ -214,6 +222,7 @@ func _word_missions() -> void:
 				if entry["place"] != "" else tr(entry["name"])]
 	language_button.text = Language.NAMES[Language.other()]
 	difficulty_button.text = tr("Guards: %s") % tr(Difficulty.NAMES[Difficulty.level])
+	music_button.text = tr("Music: %s") % tr("on" if Music.enabled() else "off")
 	tutorial_button.text = tr("Tutorial: %s") % tr("on" if Tutorial.enabled() else "off")
 	tutorial_button.visible = _index <= 0
 	var best := Campaign.best(Missions.id_at(_index))

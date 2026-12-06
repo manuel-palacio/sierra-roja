@@ -10,3 +10,4 @@ ops/com.sierraroja.serve.plist
 
 # Python bytecode from the map tools and their tests
 __pycache__/
+music-out/

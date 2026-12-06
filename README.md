@@ -73,6 +73,10 @@ goes to the furthest mission that is open. Then comes a briefing with the object
 (and, the first time, a tutorial on the first mission: one thing to try at a time at the top of the screen,
 which `Skip` ends and the briefing's `Tutorial` button brings back); `Start`, `Enter` or `Space`
 begins. Sound starts after your first click or key press (browser rule).
+There is music: a guitar theme on the title and the briefing, a quiet bed in each mission (another in Russia)
+that gives way to an alarm theme while any guard is in alarm, and a short piece for a win or a loss. The
+briefing's `Music` button turns it off. It is made with ACE-Step from the prompts in `tools/music/cues.json`:
+`tools/music/gen.py` makes takes and `tools/music/approve.sh` makes the chosen one loop.
 
 The missions are a campaign in date order: the briefing lists them with their place and date, tells
 what history says of each, and opens the next one when the one before is won (wins are kept in the

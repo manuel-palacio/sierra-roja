@@ -702,3 +702,6 @@ msgstr "sí"
 
 msgid "off"
 msgstr "no"
+
+msgid "Music: %s"
+msgstr "Música: %s"

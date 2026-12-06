@@ -1,0 +1,26 @@
+{
+  "music-title": {
+    "seconds": 60, "bpm": 72, "key": "A minor",
+    "prompt": "solo Spanish classical guitar, slow melancholic flamenco-tinged melody in a minor key, sparse, intimate, 1930s Spain, no drums, no vocals"
+  },
+  "music-spain": {
+    "seconds": 60, "bpm": 60, "key": "E minor",
+    "prompt": "very quiet sparse solo Spanish guitar, slow single notes and soft arpeggios with long pauses, tense and watchful, night in the sierra, ambient underscore for a stealth game, no drums, no vocals"
+  },
+  "music-russia": {
+    "seconds": 60, "bpm": 56, "key": "D minor",
+    "prompt": "very quiet sparse underscore, lone balalaika and low sustained strings, slow cold and desolate, winter on the Russian front 1942, long pauses, ambient for a stealth game, no drums, no vocals"
+  },
+  "music-alarm": {
+    "seconds": 45, "bpm": 132, "key": "A minor",
+    "prompt": "urgent fast flamenco guitar rasgueado with driving hand claps and cajon, tense chase music, minor key, relentless, 1930s Spain, no vocals"
+  },
+  "music-win": {
+    "seconds": 15, "bpm": 96, "key": "A major",
+    "prompt": "short triumphant Spanish guitar flourish, warm major key, bright strummed chords resolving to a final chord, hopeful, no drums, no vocals"
+  },
+  "music-lose": {
+    "seconds": 15, "bpm": 60, "key": "A minor",
+    "prompt": "short mournful solo Spanish guitar phrase, slow descending minor melody ending on a low dying note, sorrowful, no drums, no vocals"
+  }
+}
